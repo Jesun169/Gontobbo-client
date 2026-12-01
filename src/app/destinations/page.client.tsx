@@ -28,7 +28,8 @@ export default function DestinationsPageClient() {
   const router = useRouter();
 
   const [search, setSearch] = useState(searchParams.get("search") || "");
-  const [location, setLocation] = useState(searchParams.get("location") || "");
+  // 1. Default to "all" instead of empty string
+  const [location, setLocation] = useState(searchParams.get("location") || "all");
   const [sort, setSort] = useState(searchParams.get("sort") || "latest");
   const [page, setPage] = useState(Number(searchParams.get("page")) || 1);
 
@@ -36,7 +37,7 @@ export default function DestinationsPageClient() {
 
   const { destinations, loading, pagination } = useDestinations({
     search: debouncedSearch,
-    location,
+    location: location === "all" ? "" : location, // Send empty string to backend if "all" is selected
     sort,
     page,
   });
@@ -45,7 +46,8 @@ export default function DestinationsPageClient() {
     const params = new URLSearchParams();
 
     if (debouncedSearch) params.set("search", debouncedSearch);
-    if (location) params.set("location", location);
+    // 2. Only set location in URL if it's not "all"
+    if (location && location !== "all") params.set("location", location);
     if (sort) params.set("sort", sort);
     if (page > 1) params.set("page", String(page));
 
@@ -54,7 +56,7 @@ export default function DestinationsPageClient() {
 
   const clearFilters = () => {
     setSearch("");
-    setLocation("");
+    setLocation("all"); // 3. Reset to "all" instead of ""
     setSort("latest");
     setPage(1);
   };
@@ -82,7 +84,8 @@ export default function DestinationsPageClient() {
                 <SelectValue placeholder="Location" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All</SelectItem>
+                {/* 4. CRITICAL FIX: change value="" to value="all" */}
+                <SelectItem value="all">All</SelectItem>
                 <SelectItem value="Bangladesh">Bangladesh</SelectItem>
                 <SelectItem value="India">India</SelectItem>
                 <SelectItem value="Nepal">Nepal</SelectItem>
@@ -123,7 +126,8 @@ export default function DestinationsPageClient() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {destinations.map((destination) => (
                 <DestinationCard
-                  key={destination.id}
+                  // 5. Fallback to _id in case your backend hasn't deployed yet
+                  key={destination.id || destination._id}
                   destination={destination}
                 />
               ))}
