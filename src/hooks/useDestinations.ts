@@ -28,12 +28,16 @@ export function useDestinations(filters: Record<string, any> = {}) {
         params: filters,
       });
 
+      // ✅ FIXED: Map the fields exactly as your Mongoose schema returns them
       const mapped: Destination[] = (response.data.destinations || []).map((d: any) => ({
-        id: d._id ?? d.id,
+        id: d.id ?? d._id,
         name: d.name,
-        location: `${d.location.city}, ${d.location.country}`,
-        image: d.images?.[0] || undefined,
-        guests: d.rating?.count ?? 0,
+        location: d.location, // Pass the whole object { city, country }
+        images: d.images,
+        description: d.description,
+        price: d.price,       // Pass the whole object { amount, currency, per }
+        rating: d.rating,     // Pass the whole object { average, count }
+        category: d.category,
       }));
 
       setDestinations(mapped);

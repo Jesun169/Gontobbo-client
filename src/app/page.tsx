@@ -14,9 +14,7 @@ const HERO_IMAGE = 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800
 
 const DESTINATIONS = [
   { name: 'Bali, Indonesia', id: '1507525428034-b723cf961d3e' },
- 
   { name: 'Tokyo, Japan', id: '1540541338287-41700207dee6' },
- 
 ];
 
 const TESTIMONIALS = [
@@ -37,11 +35,9 @@ const TESTIMONIALS = [
   }
 ];
 
-// ✅ Fallback image if Unsplash fails
 const FALLBACK_IMAGE = 'https://picsum.photos/seed/fallback/400/300';
 
 export default function Home() {
-  // Optional: track image errors to show fallback
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
 
   const handleImageError = (key: string) => {
@@ -57,7 +53,8 @@ export default function Home() {
       <Navbar />
       <main>
         {/* Hero Section */}
-        <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
+        {/* 🛠️ FIXED: Added pt-16 (for mobile) and md:pt-0 (for desktop) */}
+        <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden pt-16 md:pt-0">
           <div className="absolute inset-0 z-0">
             <Image
               src={HERO_IMAGE}
@@ -70,7 +67,7 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/30" />
           </div>
 
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-10 md:pt-0">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
