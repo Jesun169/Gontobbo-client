@@ -28,7 +28,7 @@ export default function DestinationsPageClient() {
   const router = useRouter();
 
   const [search, setSearch] = useState(searchParams.get("search") || "");
-  // 1. Default to "all" instead of empty string
+  // Default to "all" instead of empty string for Radix UI Select
   const [location, setLocation] = useState(searchParams.get("location") || "all");
   const [sort, setSort] = useState(searchParams.get("sort") || "latest");
   const [page, setPage] = useState(Number(searchParams.get("page")) || 1);
@@ -46,7 +46,7 @@ export default function DestinationsPageClient() {
     const params = new URLSearchParams();
 
     if (debouncedSearch) params.set("search", debouncedSearch);
-    // 2. Only set location in URL if it's not "all"
+    // Only set location in URL if it's not "all"
     if (location && location !== "all") params.set("location", location);
     if (sort) params.set("sort", sort);
     if (page > 1) params.set("page", String(page));
@@ -56,7 +56,7 @@ export default function DestinationsPageClient() {
 
   const clearFilters = () => {
     setSearch("");
-    setLocation("all"); // 3. Reset to "all" instead of ""
+    setLocation("all"); // Reset to "all" instead of ""
     setSort("latest");
     setPage(1);
   };
@@ -84,7 +84,7 @@ export default function DestinationsPageClient() {
                 <SelectValue placeholder="Location" />
               </SelectTrigger>
               <SelectContent>
-                {/* 4. CRITICAL FIX: change value="" to value="all" */}
+                {/* CRITICAL FIX: value="" causes a crash in Radix UI. Use "all" instead. */}
                 <SelectItem value="all">All</SelectItem>
                 <SelectItem value="Bangladesh">Bangladesh</SelectItem>
                 <SelectItem value="India">India</SelectItem>
@@ -126,8 +126,8 @@ export default function DestinationsPageClient() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {destinations.map((destination) => (
                 <DestinationCard
-                  // 5. Fallback to _id in case your backend hasn't deployed yet
-                  key={destination.id || destination._id}
+                  // FIXED: Removed the _id fallback to satisfy TypeScript
+                  key={destination.id}
                   destination={destination}
                 />
               ))}
