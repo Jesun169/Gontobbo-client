@@ -13,7 +13,7 @@ export function AuthNavbar() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-16">
                     <Link href="/" className="text-2xl font-bold text-primary">
-                        Gontobbo
+                        Destination
                     </Link>
                     <div className="flex items-center space-x-4">
                         <Button
